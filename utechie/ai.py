@@ -4,6 +4,7 @@ from typing import NamedTuple
 
 from groq import AsyncGroq
 
+from . import config
 from .faces import DEFAULT_EMOTION, FACES, normalize_emotion
 
 # Tipos de mensaje generado por IA
@@ -14,9 +15,9 @@ RANDOM = "random"  # BotReplyM: el bot responde sin que se lo pidan
 MAX_TEXT_LEN = 1500  # margen bajo el limite de 2000 de Discord (el webhook agrega cita y mencion)
 
 LENGTH_RULES = {
-    PING: "Longitud normal: de 2 a 4 oraciones (unas 30 a 70 palabras), sin parrafos kilometricos.",
-    REPLY: "Responde MUY corto: una sola oracion breve.",
-    RANDOM: "Responde corto: una o dos oraciones, como quien se mete casualmente en la conversacion.",
+    PING: f"Maximo {config.MAX_WORDS} palabras en total: una o dos oraciones cortas.",
+    REPLY: f"Responde MUY corto: una sola oracion breve (maximo {config.MAX_WORDS} palabras).",
+    RANDOM: f"Maximo {config.MAX_WORDS} palabras, como quien se mete casualmente en la conversacion.",
 }
 
 
@@ -93,6 +94,6 @@ class AI:
             messages=[{"role": "system", "content": build_system_prompt(bot_name, kind, size_pref)}, *history],
             response_format={"type": "json_object"},
             temperature=0.8,
-            max_tokens=500,
+            max_tokens=config.MAX_OUTPUT_TOKENS,
         )
         return parse_ai_reply(completion.choices[0].message.content)

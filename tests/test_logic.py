@@ -1,6 +1,7 @@
 import asyncio
 import random
 
+from utechie import config
 from utechie.ai import PING, RANDOM, REPLY, build_system_prompt, parse_ai_reply
 from utechie.cogs.chat import roll
 from utechie.faces import DEFAULT_EMOTION, FACES, face_url, normalize_emotion
@@ -34,6 +35,7 @@ def test_system_prompt_lists_every_emotion_and_size_pref():
     assert "una sola oracion" in prompt
     assert "una sola oracion" not in build_system_prompt("U-TECHIE", PING)
     assert build_system_prompt("U-TECHIE", REPLY) != build_system_prompt("U-TECHIE", PING)
+    assert all(f"{config.MAX_WORDS} palabras" in build_system_prompt("U-TECHIE", k) for k in (PING, REPLY, RANDOM))
 
 
 def test_face_urls_are_encoded():
