@@ -31,12 +31,14 @@ class UTechie(commands.Bot):
     async def setup_hook(self) -> None:
         for cog in COGS:
             await self.load_extension(cog)
+        # Siempre global: los comandos (incluido /dont-reply-me) deben existir en todos los servidores del bot
+        synced = await self.tree.sync()
+        log.info("Slash commands sincronizados globalmente: %d", len(synced))
         if config.DEV_GUILD_ID:
+            # Borra copias por-servidor de ejecuciones anteriores para no ver cada comando duplicado
             guild = discord.Object(id=config.DEV_GUILD_ID)
-            self.tree.copy_global_to(guild=guild)
+            self.tree.clear_commands(guild=guild)
             await self.tree.sync(guild=guild)
-        else:
-            await self.tree.sync()
 
     async def on_message(self, message: discord.Message) -> None:
         # No hay comandos con prefijo: omitir process_commands evita errores CommandNotFound en cada @mencion.

@@ -14,7 +14,7 @@ pytest                      # all tests (pytest.ini sets pythonpath=. and testpa
 pytest tests/test_logic.py::test_storage_prefs_are_per_user   # single test
 ```
 
-There is no linter configured. Set `DEV_GUILD_ID` in `.env` while developing so slash commands sync to one server instantly (global sync can take up to an hour to show up). The Dockerfile is the deployment path (Railway/VPS); mount `/app/data` as a volume to keep the SQLite file.
+There is no linter configured. Slash commands are always synced globally on startup, so command changes can take a little while to show up in Discord. `DEV_GUILD_ID` (optional) only clears leftover guild-scoped copies of the commands in that server to avoid duplicates. The Dockerfile is the deployment path (Railway/VPS); mount `/app/data` as a volume to keep the SQLite file.
 
 ## Architecture
 

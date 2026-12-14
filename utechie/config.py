@@ -6,7 +6,7 @@ load_dotenv()
 
 DISCORD_TOKEN = os.getenv("DISCORD_TOKEN", "")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b")
 DEV_GUILD_ID = int(os.getenv("DEV_GUILD_ID") or 0) or None
 FACES_BASE_URL = os.getenv(
     "FACES_BASE_URL",
